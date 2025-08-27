@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>対話型レポート：日本からラオスへの中古ソーラーパネル輸出事業</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral Harmony -->
+    <!-- Application Structure Plan: The application is designed as a single-page, scrollable dashboard. This structure moves away from the linear format of the original report, allowing users to quickly grasp the key takeaways and then dive into specific areas of interest (Opportunity, Risks, Strategy, Costs). A sticky navigation bar facilitates easy movement between thematic sections. This user-centric design prioritizes intuitive exploration and rapid synthesis of complex information, making the report's findings more accessible and engaging than a traditional document. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Laos's energy dependency -> Goal: Show proportion -> Viz: Donut Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Instantly visualizes the heavy reliance on hydropower, highlighting the market gap for solar.
+        - Report Info: Export logistics costs -> Goal: Compare components -> Viz: Bar Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Clearly breaks down the total cost, emphasizing the significant impact of land transport.
+        - Report Info: Japan's export regulations -> Goal: Organize process -> Viz: HTML/CSS Flow Diagram -> Interaction: Static visual -> Justification: Simplifies a complex legal process into an easy-to-follow sequence.
+        - Report Info: Business strategy -> Goal: Show phased approach -> Viz: HTML/CSS Stepper -> Interaction: Static visual -> Justification: Presents the recommended strategy as a clear, actionable, step-by-step plan.
+        - All choices confirm to the NO SVG/Mermaid rule, using Canvas for charts and structured HTML/CSS for diagrams. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .cost-chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+         @media (min-width: 768px) {
+            .cost-chart-container {
+                height: 400px;
+            }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: calc(100% - 1.25rem);
+            background-color: #D1C4E9;
+        }
+        .step-item:last-child .step-connector::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold text-gray-800">中古ソーラーパネル輸出事業レポート</h1>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#overview" class="text-gray-600 hover:text-purple-700 transition-colors">事業概要</a>
+                    <a href="#opportunity" class="text-gray-600 hover:text-purple-700 transition-colors">市場機会</a>
+                    <a href="#risks" class="text-gray-600 hover:text-purple-700 transition-colors">課題とリスク</a>
+                    <a href="#strategy" class="text-gray-600 hover:text-purple-700 transition-colors">事業戦略</a>
+                    <a href="#costs" class="text-gray-600 hover:text-purple-700 transition-colors">コスト分析</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="overview" class="py-16 md:py-24 bg-purple-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">日本からラオスへ、新たなエネルギーの架け橋を</h2>
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8">本レポートは、日本の中古ソーラーパネルをラオスへ輸出する事業の実現可能性を分析します。結論として、本事業は「高い市場潜在力」と「複数の重要リスク」を併せ持つ「高リスク・高リターン」な事業であると評価されます。</p>
+                <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-left">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="font-bold text-lg text-purple-800 mb-2">📈 市場機会</h3>
+                        <p class="text-gray-600">ラオスの電力不足と再生可能エネルギー政策が強力な追い風に。特に未電化地域での需要が高い。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="font-bold text-lg text-purple-800 mb-2">🚧 主要リスク</h3>
+                        <p class="text-gray-600">日本の厳格な輸出規制、複雑な国際物流、ラオスの不透明な輸入手続きが三大障壁。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="font-bold text-lg text-purple-800 mb-2">🔑 成功の鍵</h3>
+                        <p class="text-gray-600">厳格な品質証明と、現地パートナーとの連携による包括的なソリューション提供が不可欠。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="opportunity" class="py-16 md:py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">ラオス市場の潜在力：なぜ今なのか？</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">ラオスのエネルギー事情は、中古ソーラーパネル事業にとってユニークな機会を提供しています。水力発電への過度な依存が、太陽光発電の価値を高めているのです。</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">市場を牽引する3つの要因</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-200 text-purple-800 flex items-center justify-center font-bold text-lg">1</div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold text-lg">乾季の電力不足</h4>
+                                    <p class="text-gray-600 mt-1">総発電量の約8割を占める水力発電が、乾季に発電量低下。太陽光は、この季節的な電力ギャップを埋める理想的な補完電源となります。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-200 text-purple-800 flex items-center justify-center font-bold text-lg">2</div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold text-lg">旺盛なオフグリッド需要</h4>
+                                    <p class="text-gray-600 mt-1">山岳地帯が多く、送電網が未整備の地域が多数存在。安価な中古パネルによる独立型電源システムへの需要は非常に高いです。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-200 text-purple-800 flex items-center justify-center font-bold text-lg">3</div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold text-lg">政府の政策的支援</h4>
+                                    <p class="text-gray-600 mt-1">2030年までに太陽光・風力で1GW導入目標を掲げ、外国投資を優遇。事業展開の強力な追い風となっています。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="glass-card p-6 rounded-xl shadow-lg">
+                            <h3 class="text-xl font-bold text-center mb-4 text-gray-700">ラオスの電源構成（発電容量ベース）</h3>
+                            <div class="chart-container">
+                                <canvas id="energyMixChart"></canvas>
+                            </div>
+                            <p class="text-center text-sm text-gray-600 mt-4">水力発電への依存が際立っており、エネルギー源の多様化が急務であることがわかります。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="risks" class="py-16 md:py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">事業遂行上の3大ハードル</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">事業成功のためには、日本側、輸送過程、ラオス側のそれぞれに存在する課題を正確に理解し、対策を講じる必要があります。</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-purple-500">
+                        <h3 class="text-xl font-bold mb-4">① 日本：厳格な輸出規制</h3>
+                        <p class="text-gray-600 mb-6">「リユース」を名目とした不法投棄を防ぐため、中古品輸出には厳しい目が向けられています。客観的な品質証明が不可欠です。</p>
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-center"><span class="font-bold text-purple-700 bg-purple-100 py-1 px-2 rounded-md mr-2">必須</span> 古物商許可の取得</div>
+                            <div class="flex items-center"><span class="font-bold text-purple-700 bg-purple-100 py-1 px-2 rounded-md mr-2">重要</span> 品質基準の遵守（製造10年以内、破損10%未満等）</div>
+                            <div class="flex items-center"><span class="font-bold text-red-700 bg-red-100 py-1 px-2 rounded-md mr-2">最重要</span> 発電性能の客観的証明（性能証明書の添付）</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-purple-500">
+                        <h3 class="text-xl font-bold mb-4">② 輸送：複雑・高コストな物流</h3>
+                        <p class="text-gray-600 mb-6">内陸国ラオスへの輸送は、海上輸送と陸上輸送を組み合わせた複合輸送が必須となり、コストと時間を増大させます。</p>
+                        <div class="flex flex-col items-center space-y-2">
+                            <div class="text-center">🇯🇵 日本（静岡港）</div>
+                            <div class="text-2xl">🚢</div>
+                            <div>海上輸送</div>
+                            <div class="text-2xl">⚓</div>
+                            <div class="text-center">🇹🇭 タイ / 🇻🇳 ベトナムの港</div>
+                            <div class="text-2xl">🚚</div>
+                            <div>陸上輸送（国境越え）</div>
+                            <div class="text-2xl">🇱🇦</div>
+                            <div class="text-center">ラオス内陸部</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-purple-500">
+                        <h3 class="text-xl font-bold mb-4">③ ラオス：不確実な輸入手続き</h3>
+                        <p class="text-gray-600 mb-6">中古機械の輸入には制限があり、事前の許可が必要です。特に「製造元の品質保証書」の提出が大きな課題となり得ます。</p>
+                         <div class="space-y-4 text-sm">
+                            <div class="flex items-center"><span class="font-bold text-purple-700 bg-purple-100 py-1 px-2 rounded-md mr-2">必須</span> 品質安全管理機関の検査・許可</div>
+                            <div class="flex items-center"><span class="font-bold text-red-700 bg-red-100 py-1 px-2 rounded-md mr-2">課題</span> 製造元発行の品質保証書（6ヶ月以内）の確保</div>
+                            <div class="flex items-center"><span class="font-bold text-gray-700 bg-gray-100 py-1 px-2 rounded-md mr-2">要確認</span> 現地パートナーとの連携による当局との事前調整</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy" class="py-16 md:py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">成功へのロードマップ：3段階の事業展開</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">リスクを管理し、持続的な成長を遂げるためには、段階的なアプローチが有効です。単なる物売りではなく、ソリューション提供者を目指します。</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="text-center relative step-item">
+                        <div class="relative z-10">
+                            <div class="mx-auto h-20 w-20 rounded-full bg-purple-600 text-white flex items-center justify-center text-3xl font-bold">1</div>
+                            <h3 class="mt-6 text-xl font-bold">パイロット<br>プロジェクト</h3>
+                        </div>
+                        <div class="absolute top-10 left-1/2 w-full h-0.5 bg-purple-200 hidden md:block"></div>
+                        <p class="mt-4 text-gray-600 md:px-8">地方の小規模案件から開始。実務的な物流・通関の課題を洗い出し、ノウハウを蓄積します。</p>
+                    </div>
+                     <div class="text-center relative step-item">
+                        <div class="relative z-10">
+                            <div class="mx-auto h-20 w-20 rounded-full bg-purple-600 text-white flex items-center justify-center text-3xl font-bold">2</div>
+                            <h3 class="mt-6 text-xl font-bold">ブランド確立</h3>
+                        </div>
+                        <div class="absolute top-10 left-1/2 w-full h-0.5 bg-purple-200 hidden md:block"></div>
+                        <p class="mt-4 text-gray-600 md:px-8">厳格な品質証明と技術支援を武器に、「信頼できる日本のリユースソリューション」としてのブランドを確立します。</p>
+                    </div>
+                     <div class="text-center relative step-item">
+                        <div class="relative z-10">
+                            <div class="mx-auto h-20 w-20 rounded-full bg-purple-600 text-white flex items-center justify-center text-3xl font-bold">3</div>
+                            <h3 class="mt-6 text-xl font-bold">事業拡大</h3>
+                        </div>
+                        <p class="mt-4 text-gray-600 md:px-8">パネル単体ではなく、蓄電池等を含むシステム一式の提供や、保守サービスまで含めた包括的な事業へと発展させます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="costs" class="py-16 md:py-20 bg-purple-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">コスト構造の分析</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">20ftコンテナ1本（中古パネル約200枚）を静岡からラオスへ輸送する場合の費用概算です。物流費がコストの大部分を占めることがわかります。</p>
+                </div>
+                <div class="grid lg:grid-cols-5 gap-8 items-center">
+                    <div class="lg:col-span-3">
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <h3 class="text-xl font-bold text-center mb-4 text-gray-700">輸送費用概算（20ftコンテナ）</h3>
+                            <div class="cost-chart-container">
+                                <canvas id="costBreakdownChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="glass-card p-6 rounded-lg border-l-4 border-purple-400">
+                            <h4 class="font-bold text-lg">合計概算費用</h4>
+                            <p class="text-3xl font-bold text-purple-800">約105万円〜</p>
+                            <p class="text-sm text-gray-600">※為替や燃料費で変動します。</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-lg border-l-4 border-yellow-400">
+                            <h4 class="font-bold text-lg">最大のコスト要因</h4>
+                            <p class="text-gray-700">海上輸送費と、タイ/ベトナムからの陸送費が全体の約7割を占めます。特に内陸国特有の陸送コストが事業収益性を左右します。</p>
+                        </div>
+                         <div class="glass-card p-6 rounded-lg border-l-4 border-green-400">
+                            <h4 class="font-bold text-lg">コスト削減の視点</h4>
+                            <p class="text-gray-700">輸送ルートに精通した物流パートナーの選定が重要。通関や国境越えをスムーズに行うことで、予期せぬ遅延や追加費用を抑制できます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 中古ソーラーパネル輸出事業実現可能性調査</p>
+            <p class="text-sm text-gray-400 mt-2">本アプリケーションに表示される情報は、2025年8月時点の調査報告書に基づいています。実際の事業遂行にあたっては、最新の法規制や市場動向を専門家にご確認ください。</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', e => {
+                    const targetId = e.currentTarget.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        e.preventDefault();
+                        document.querySelector(targetId).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            const energyCtx = document.getElementById('energyMixChart').getContext('2d');
+            new Chart(energyCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['水力発電', 'その他（火力・太陽光等）'],
+                    datasets: [{
+                        data: [80, 20],
+                        backgroundColor: [
+                            '#8B5CF6',
+                            '#DDD6FE',
+                        ],
+                        borderColor: '#FDFBF8',
+                        borderWidth: 4,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Noto Sans JP', sans-serif",
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            const costCtx = document.getElementById('costBreakdownChart').getContext('2d');
+            new Chart(costCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['海上輸送費', '陸送費', '保険料', '通関関連費用'],
+                    datasets: [{
+                        label: '費用概算（万円）',
+                        data: [50, 40, 5, 15],
+                        backgroundColor: [
+                            'rgba(139, 92, 246, 0.7)',
+                            'rgba(167, 139, 250, 0.7)',
+                            'rgba(196, 181, 253, 0.7)',
+                            'rgba(221, 214, 254, 0.7)'
+                        ],
+                        borderColor: [
+                            '#8B5CF6',
+                            '#A78BFA',
+                            '#C4B5FD',
+                            '#DDD6FE'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': 約' + context.raw + '万円〜';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '費用（万円）'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
